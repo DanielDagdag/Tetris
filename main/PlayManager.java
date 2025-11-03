@@ -102,11 +102,12 @@ public class PlayManager {
             nextMino = pickMino();
             nextMino.setXY(NEXTMINO_X, NEXTMINO_Y);
 
-            checkDelete();           
+            checkDelete();
         } else {
             currentMino.update();
         }
     }
+
     private void checkDelete() {
         int x = left_x;
         int y = top_y;
@@ -119,22 +120,22 @@ public class PlayManager {
                     blockcount++;
                 }
             }
-            
+
             x += Block.SIZE;
 
             if (x == right_x) {
 
                 if (blockcount == 12) {
 
-                    for (int i = staticBlocks.size()-1; i > -1; i--) {
+                    for (int i = staticBlocks.size() - 1; i > -1; i--) {
                         if (staticBlocks.get(i).y == y) {
                             staticBlocks.remove(i);
                         }
                     }
-                    for (int i = 0; i < staticBlocks.size(); i++){
+                    for (int i = 0; i < staticBlocks.size(); i++) {
                         if (staticBlocks.get(i).y < y) {
                             staticBlocks.get(i).y += Block.SIZE;
-                        }        
+                        }
                     }
                 }
 
@@ -162,8 +163,7 @@ public class PlayManager {
         }
         nextMino.draw(g2);
 
-        for (int i = 0; i < staticBlocks.size(); i++)
-        {
+        for (int i = 0; i < staticBlocks.size(); i++) {
             staticBlocks.get(i).draw(g2);
         }
 
@@ -173,8 +173,7 @@ public class PlayManager {
             x = left_x + 45;
             y = top_y + 320;
             g2.drawString("GAMEOVER", x, y);
-        }
-        else if (KeyHandler.pausePressed) {
+        } else if (KeyHandler.pausePressed) {
             x = left_x + 110;
             y = top_y + 320;
             g2.drawString("PAUSE", x, y);
@@ -184,6 +183,6 @@ public class PlayManager {
         y = top_y + 320;
         g2.setColor(Color.WHITE);
         g2.setFont(new Font("Times New Roman", Font.PLAIN, 30));
-        g2.drawString("MALUPITANG TETRIS", x+20, y);
+        g2.drawString("TETRIS", x + 20, y);
     }
 }
